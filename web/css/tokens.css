@@ -1,0 +1,39 @@
+/* Values read from the Vodafone Foundations and Component Library files in Figma. */
+@font-face{font-family:Vodafone;font-weight:400;src:url(/fonts/Vodafone_Rg.ttf);font-display:swap}
+@font-face{font-family:Vodafone;font-weight:500;src:url(/fonts/Vodafone_Md.ttf);font-display:swap}
+@font-face{font-family:Vodafone;font-weight:600;src:url(/fonts/Vodafone_SBd.ttf);font-display:swap}
+@font-face{font-family:Vodafone;font-weight:700;src:url(/fonts/Vodafone_Bd.ttf);font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#fdfefe;--surface:#fafbfb;--raised:#f7f8f9;--raised-2:#f4f6f7;--tertiary:#edeff0;--track:#e9ebec;--strong:#121313;
+  --accent:#e60000;--accent-tint:#e6000014;
+  --text:#1c1d1d;--text-2:#5e6162;--text-off:#a4a8a9;--on-brand:#fff;
+  --line:#e9ebec;--line-2:#dbdedf;--line-3:#a4a8a9;
+  --btn-2:#edeff0;--chip:#edeff0;--btn-line:#e9ebec;--ok-bold:#1c955a;--btn-off:#e9ebec;--hover:#1c1d1d14;--press:#1c1d1d1f;
+  --selected:#2a2c2c;--on-selected:#fefefe;--seg:#e9ebec;--seg-on:#fff;
+  --info-bg:#f4fafe;--info-line:#d4ebfb;--info-text:#002e4d;--info-ic:#006bb9;
+  --warn-bg:#fffdf6;--warn-line:#fff0b3;--warn-text:#5a4200;--warn-ic:#c08f00;--warn-badge:#fff0b3;--warn-badge-text:#3a2a00;
+  --ok-bg:#f7fefb;--ok-line:#e3faef;--ok-text:#0b4026;--ok-ic:#1c955a;--ok-badge:#e3faef;--ok-badge-text:#062a18;
+  --err-bg:#fff7f8;--err-line:#ffe3e6;--err-text:#3a0b0f;--err-ic:#d12e3c;
+  --gauge-ok:#1fc16b;--gauge-warn:#c08f00;
+  --viz-video:#d63d7a;--viz-social:#4a4fa8;--viz-other:#008ea7;
+  --glass:#ffffffb3;--glass-rim:linear-gradient(#e9ebec,#dbdedf);
+  --shadow:0 2px 4px 0 #0000000a,0 10px 20px 0 #0000000a;
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#121313;--surface:#1c1d1d;--raised:#232424;--raised-2:#2a2c2c;--tertiary:#313333;--track:#4a4d4e;--strong:#e9ebec;
+  --accent-tint:#e6000029;
+  --text:#fdfefe;--text-2:#bec1c2;--text-off:#8b8f90;
+  --line:#383b3b;--line-2:#444848;--line-3:#747879;
+  --btn-2:#444848;--chip:#383b3b;--btn-line:#ffffff29;--btn-off:#383b3b;--hover:#ffffff14;--press:#ffffff1f;
+  --selected:#edeff0;--on-selected:#1c1d1d;--seg:#383b3b;--seg-on:#5e6162;
+  --info-bg:#002e4d;--info-line:#00446f;--info-text:#a9d1f5;--info-ic:#7bb5ed;
+  --warn-bg:#3a2a00;--warn-line:#5a4200;--warn-text:#ffe07a;--warn-ic:#ffe07a;--warn-badge:#5a4200;--warn-badge-text:#fff0b3;
+  --ok-bg:#062a18;--ok-line:#0b4026;--ok-text:#7fe3ac;--ok-ic:#7fe3ac;--ok-badge:#0b4026;--ok-badge-text:#e3faef;
+  --err-bg:#3a0b0f;--err-line:#7a1a22;--err-text:#ff8a94;--err-ic:#ff8a94;
+  --gauge-warn:#ffe07a;
+  --viz-social:#5f65c8;--viz-other:#2aa3ba;
+  --glass:#ffffff14;--glass-rim:linear-gradient(#ffffff6b,#ffffff0f,#ffffff2e);
+  --shadow:none;
+}

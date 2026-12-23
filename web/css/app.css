@@ -1,0 +1,133 @@
+*{box-sizing:border-box}
+html,body{height:100%}
+body{position:relative;margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--text);
+  font:400 16px/18.4px Vodafone,"Geeza Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+:lang(ar){line-height:1.19}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+.ic{display:inline-block;width:24px;height:24px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ic.sm{width:20px;height:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* The header floats over the chat with no background; the chat blurs away beneath it (`.veil`). It hides like the
+   header of the Mobile data screen, whose glass buttons these copy (`navButton` in MyLinesView.swift). */
+:root{--safe-top:var(--fixed-top,max(env(safe-area-inset-top),var(--inset-top,0px)));--safe-bottom:var(--fixed-bottom,max(env(safe-area-inset-bottom),var(--inset-bottom,0px)));--top:calc(var(--safe-top) + 64px)}
+/* Typing: the keyboard may cover the bottom margin */
+:root:has(#input:focus){--safe-bottom:max(env(safe-area-inset-bottom),var(--inset-bottom,0px))}
+.top{position:absolute;inset-inline:0;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:var(--top);padding:var(--safe-top) 16px 0;pointer-events:none;
+  transform-origin:top;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease-out,filter .3s ease-out}
+.away .top{transform:translateY(-90px) scale(.9);opacity:0;filter:blur(8px)}
+.icon-btn{position:relative;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;pointer-events:auto;background:var(--glass);
+  -webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.icon-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:.75px;background:var(--glass-rim);pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.icon-btn:active{transform:scale(1.06)}
+.away .icon-btn{pointer-events:none}
+/* The chat blurs away gradually behind the header and behind the text box: four blurs, each stronger and
+   reaching less far. Never give a veil opacity or a filter, or its blurs stop seeing the chat. */
+.veil{--to:to bottom;position:absolute;inset-inline:0;top:0;height:calc(var(--top) + 24px);z-index:1;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.veil.end{--to:to top;top:auto;bottom:0;height:calc(var(--under) + 32px)}
+.veil i,.veil::after{position:absolute;inset:0;-webkit-mask-image:linear-gradient(var(--to),#000 var(--a),transparent var(--b));mask-image:linear-gradient(var(--to),#000 var(--a),transparent var(--b))}
+.veil i{-webkit-backdrop-filter:blur(var(--r));backdrop-filter:blur(var(--r))}
+.veil i:nth-child(1){--r:1px;--a:75%;--b:100%}
+.veil i:nth-child(2){--r:2px;--a:60%;--b:90%}
+.veil i:nth-child(3){--r:5px;--a:45%;--b:80%}
+.veil i:nth-child(4){--r:10px;--a:30%;--b:70%}
+.veil::after{--a:0%;--b:100%;content:"";background:var(--bg);opacity:.85}
+.away .veil:not(.end){transform:translateY(-64px)}
+.home .veil{display:none}
+#lang{margin-inline-start:auto;width:auto;min-width:48px;padding:0 14px;font-weight:600;font-size:14px}
+.in-app #new-chat{margin-inline-start:auto}
+.home #new-chat{visibility:hidden}
+
+main{flex:1;padding-top:var(--top);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges}
+/* In a chat, the conversation runs beneath the text box too (`--box` is the box's height, from app.js) */
+:root{--under:calc(var(--box,58px) + 8px + max(8px,var(--safe-bottom)))}
+body:not(.home) main{container-type:size;padding-bottom:var(--under)}
+body:not(.home) .dock{position:absolute;inset-inline:0;bottom:0;z-index:2}
+.hero{display:none}
+.home main{display:grid;place-items:center}
+.home .hero{display:grid;justify-items:center;gap:24px;padding:16px;text-align:center}
+.home #thread{display:none}
+h1{font-weight:600;font-size:28px;line-height:32.1px;text-wrap:balance}
+h1:lang(ar){line-height:1.35}
+#thread{max-width:720px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:24px}
+/* Room for the newest question to reach the top */
+#thread>:last-child{min-height:calc(100cqh - 110px)}
+
+.user{align-self:flex-end;max-width:min(284px,85%);padding:16px;background:var(--tertiary);border-radius:16px;border-end-end-radius:0;overflow-wrap:anywhere;line-height:22px;white-space:pre-wrap}
+.ava{display:flex;flex-direction:column;gap:16px}
+.prose{display:flex;flex-direction:column;gap:12px;line-height:24px;max-width:60ch;overflow-wrap:anywhere}
+.prose:lang(ar){line-height:27px}
+.prose b{font-weight:600}
+.prose ul{padding-inline-start:20px}
+.working{display:flex;align-items:center;gap:12px;color:var(--text-2);min-height:28px}
+.working img{width:28px;height:28px;animation:breathe 1.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(.82);opacity:.7}}
+.replies{display:flex;flex-wrap:wrap;gap:8px}
+/* Everything new rises in, as screens do in the app (`ui.entrance`, `entrance.offsetY`) */
+.user,.working,.prose,#thread .replies,.arrive .hero,.arrive .starters>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards}
+.arrive .starters>*{animation-delay:.09s}.arrive .starters>*+*{animation-delay:.18s}
+
+.chip{height:40px;padding:0 16px;border-radius:999px;background:var(--chip);font-weight:500;font-size:14px;white-space:nowrap}
+.chip[aria-checked=true]{background:var(--selected);color:var(--on-selected)}
+
+.dock{width:100%;max-width:752px;margin:0 auto;padding:8px 16px max(8px,var(--safe-bottom));display:flex;flex-direction:column;gap:12px}
+.starters{display:none;flex-direction:column;gap:12px}
+.home .starters{display:flex}
+.glances{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.glance{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:136px;padding:14px;text-align:start;background:var(--surface);border:.5px solid var(--line-2);border-radius:20px;font-size:14px}
+.glance img,.pill img,.points img{object-fit:contain}
+.glance img{position:absolute;top:8px;inset-inline-end:8px}
+.glance .val{margin-top:auto;font-weight:600;font-size:20px;line-height:24px}
+.glance .cap.warn{color:var(--warn-text)}
+.bar{display:block;width:100%;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--gauge-ok)}
+.bar i.warn{background:var(--gauge-warn)}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:0 16px;scroll-padding-inline:16px}
+.pills::-webkit-scrollbar{display:none}
+.pill{display:flex;align-items:center;gap:8px;flex:none;min-height:56px;padding:8px;padding-inline-end:12px;background:var(--surface);border:.5px solid var(--line-2);border-radius:16px;font-weight:500;font-size:18px;white-space:nowrap}
+.pill .av{width:40px;height:40px;border-radius:12px;background:var(--raised-2);display:grid;place-items:center}
+.composer{display:flex;align-items:flex-end;gap:8px;padding:7px;padding-inline-start:15px;border:1px solid var(--line-2);border-radius:20px;background:var(--bg);box-shadow:var(--shadow)}
+.composer:focus-within{border-color:var(--line-3)}
+.field{position:relative;flex:1;min-width:0;display:flex}
+.composer textarea{flex:1;min-width:0;border:0;outline:0;background:none;resize:none;padding:9px 0;line-height:22px;max-height:154px}
+/* The box's placeholder: sentences that change, so it is drawn here (`hint` in app.js) */
+.hint{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:var(--text-2)}
+.hint span{position:absolute;inset-inline:0;top:9px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+textarea:not(:placeholder-shown)+.hint{visibility:hidden}
+.send{width:40px;height:40px;flex:none;border-radius:12px;background:var(--accent);color:var(--on-brand);display:grid;place-items:center}
+.send:disabled{background:var(--btn-off);color:var(--text-off)}
+.send.busy{background:var(--selected);color:var(--on-selected)}
+
+@media (hover:hover){
+  .glance:hover,.pill:hover{border-color:var(--line-3);box-shadow:var(--shadow)}
+  .icon-btn:hover{background:var(--hover)}
+  .chip:not([aria-checked=true]):hover,.btn:not(:disabled):hover,.send:not(:disabled):hover{box-shadow:inset 0 0 0 99px var(--hover)}
+}
+.glance:active,.pill:active,.btn:not(:disabled):active,.chip:active,.send:not(:disabled):active{box-shadow:inset 0 0 0 99px var(--press)}
+
+@media (min-width:768px) and (min-height:560px){
+  .home{justify-content:center}
+  .home main{flex:none;padding-top:0}
+  .home .hero{padding-bottom:32px}
+  .home .dock{display:grid}
+  .home .starters{order:1;margin-top:8px}
+  .pills{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0}
+}
+@media (max-height:600px){.home .glances{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Inside the Ana Vodafone app: a close button and the app's own title bar. */
+#close,.top .title{display:none}
+.in-app #close{display:grid}
+.in-app #lang{display:none}
+.in-app .top .title{display:block;position:absolute;inset-inline:0;text-align:center;font-weight:600;font-size:18px}
+/* It fades in once the customer's details are in */
+.in-app main,.in-app .dock{transition:opacity .3s ease-out}
+.in-app:not(.ready) body>*{opacity:0}
+.in-app body{height:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.in-app .prose,.in-app .user{user-select:text;-webkit-user-select:text}

@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ava",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": [
+        "-m",
+        "server.app",
+        "--port",
+        "8040"
+      ],
+      "port": 8040
+    }
+  ]
+}
