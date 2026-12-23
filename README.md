@@ -15,6 +15,12 @@ On a Mac, double-click `Start AVA.command`. Or, in a terminal:
 Then open http://localhost:8040. On a new machine, first run `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
 Reloading the page starts again with a fresh sample account.
 
+## Published version
+
+https://hashadd.github.io/Vodafone-AI-Web/ is this repository served by GitHub Pages, updated on every push to `main`. Pages can't run `server/`, so there the page gives the scripted answers itself, from `web/js/engine.js`. Live Claude and the Vodafone fonts only work on your own computer. To see that mode locally, open http://localhost:8040/?static.
+
+After changing `server/data.py` or the tables in `server/agent_mock.py`, run `python3 export_engine_data.py`. The tests check that both give the same answers.
+
 ## What you can ask
 
 Data left, what uses it, add-ons, sending data to family, points and rewards, current bill, past bills, paying, Autopay, extra services, plans, roaming, network, SIM and PUK, lost phone, talking to a person. Each works in English and Arabic.
@@ -36,7 +42,7 @@ Live mode has been tested against a stand-in API only, not real Claude.
 | Card catalogue | `server/cards.py`, `web/js/cards.js` |
 | Actions and confirmation rules | `server/actions.py` |
 | Live agent, its instructions and tools | `server/agent_claude.py` |
-| Scripted agent | `server/agent_mock.py` |
+| Scripted agent | `server/agent_mock.py`, and `web/js/engine.js` for the published version |
 | Design tokens from Figma | `web/css/tokens.css` |
 | English and Arabic text | `web/js/i18n.js` |
 
@@ -62,4 +68,4 @@ Compared side by side with `bill summary card`, `addOnCard`, `flexQuotaCard`, `u
 
 ## The version inside the app
 
-The Ana Vodafone app has its own copy (`vodafone-ai/` in that project), with a close button, haptics, voice and the app's sample customer. `web/index.html`, `web/css/` and `web/js/app.js` are the same in both, so copy changes to those across. `web/js/dom.js`, `web/js/cards.js`, `web/js/i18n.js` and `server/` differ on purpose.
+The Ana Vodafone app has its own copy (`vodafone-ai/` in that project), with a close button, haptics, voice and the app's sample customer. `web/index.html`, `web/css/` and `web/js/app.js` are the same in both apart from file paths (relative here), so carry changes to those across. `web/js/engine.js`, `web/js/dom.js`, `web/js/cards.js`, `web/js/i18n.js` and `server/` differ on purpose.

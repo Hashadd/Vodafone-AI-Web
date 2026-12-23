@@ -1,4 +1,4 @@
-import { h, icon, art, ltr, amt, radios, api, native, plus } from "./dom.js";
+import { h, icon, art, ltr, amt, radios, api, native, asset, plus } from "./dom.js";
 import { t, money, num, date, month, weekday, time } from "./i18n.js";
 
 const card = (title, ...kids) => h("section.card", { "aria-label": title }, ...kids);
@@ -238,7 +238,7 @@ function slider(label, hint, lang, onDone) {
   let p = 0, from = null, busy = false;
   const set = v => { p = Math.min(1, Math.max(0, v)); el.style.setProperty("--p", p); knob.setAttribute("aria-valuenow", Math.round(p * 100)); };
   // Change the picture, not the element: iOS drops the next tap if what the finger is on is replaced
-  const face = name => knob.firstChild.style.setProperty("--i", `url(/assets/icons/${name}.svg)`);
+  const face = name => knob.firstChild.style.setProperty("--i", `url(${asset(`icons/${name}.svg`)})`);
   const finish = async () => {
     if (busy) return;
     busy = true; set(1); face("tick"); el.classList.add("done"); el.querySelector(".lbl").textContent = t(lang).working;

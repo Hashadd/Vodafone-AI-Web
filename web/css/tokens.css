@@ -1,8 +1,8 @@
 /* Values read from the Vodafone Foundations and Component Library files in Figma. */
-@font-face{font-family:Vodafone;font-weight:400;src:url(/fonts/Vodafone_Rg.ttf);font-display:swap}
-@font-face{font-family:Vodafone;font-weight:500;src:url(/fonts/Vodafone_Md.ttf);font-display:swap}
-@font-face{font-family:Vodafone;font-weight:600;src:url(/fonts/Vodafone_SBd.ttf);font-display:swap}
-@font-face{font-family:Vodafone;font-weight:700;src:url(/fonts/Vodafone_Bd.ttf);font-display:swap}
+@font-face{font-family:Vodafone;font-weight:400;src:url(../fonts/Vodafone_Rg.ttf);font-display:swap}
+@font-face{font-family:Vodafone;font-weight:500;src:url(../fonts/Vodafone_Md.ttf);font-display:swap}
+@font-face{font-family:Vodafone;font-weight:600;src:url(../fonts/Vodafone_SBd.ttf);font-display:swap}
+@font-face{font-family:Vodafone;font-weight:700;src:url(../fonts/Vodafone_Bd.ttf);font-display:swap}
 :root{
   color-scheme:light;
   --bg:#fdfefe;--surface:#fafbfb;--raised:#f7f8f9;--raised-2:#f4f6f7;--tertiary:#edeff0;--track:#e9ebec;--strong:#121313;

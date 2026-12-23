@@ -1,4 +1,4 @@
-import { h, icon, art, amt, ltr, prose, api, chat, native, IN_APP } from "./dom.js";
+import { h, icon, art, amt, ltr, prose, api, chat, native, asset, IN_APP } from "./dom.js";
 import { t, isArabic, money, num, date } from "./i18n.js";
 import { render } from "./cards.js";
 
@@ -12,7 +12,7 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)");
 let me = { name: { en: "", ar: "" }, agent: "scripted", home: null }, running = null, stick = true;
 const scroller = $("scroll"), bar = document.querySelector(".top"), thread = $("thread"), input = $("input"), send = $("send");
 
-const setIcon = (el, name) => el.style.setProperty("--i", `url(/assets/icons/${name}.svg)`);
+const setIcon = (el, name) => el.style.setProperty("--i", `url(${asset(`icons/${name}.svg`)})`);
 document.querySelectorAll("[data-ic]").forEach(i => setIcon(i, i.dataset.ic));
 
 function chrome() {
@@ -150,7 +150,7 @@ async function ask(text) {
   thread.querySelectorAll(".replies").forEach(r => r.remove());
   thread.append(anchor = h("div.user", {}, h("span", { dir: "auto", lang: l }, text)));
   stick = true; input.value = ""; grow(); sendState();
-  const el = turn(l), label = h("span", {}, s.status.think), busy = h("div.working", {}, h("img", { src: "/assets/vodafone.svg", alt: "" }), label);
+  const el = turn(l), label = h("span", {}, s.status.think), busy = h("div.working", {}, h("img", { src: asset("vodafone.svg"), alt: "" }), label);
   el.append(busy);
   let p = null, buf = "", sugg = null;
   const fail = msg => busy.before(h("div.alert.err", {}, icon("info"), h("p", {}, msg)), h("div.replies", {}, h("button.chip", { onclick: () => ask(text) }, s.retry)));
